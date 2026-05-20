@@ -1,0 +1,35 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+ 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+The full text of the GNU General Public License version 2 is available
+at <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
+
+------------------------------------------------------------------------
+
+This Docker image is distributed as a standalone project under the
+**GNU General Public License, version 2 or (at your option) any later
+version**.
+
+The image bundles the following third-party software at runtime; their
+own licenses apply to the corresponding binaries / wheels:
+
+  * CTranslate2 (MIT)            — https://github.com/OpenNMT/CTranslate2
+  * Hugging Face transformers    — Apache-2.0
+  * sentencepiece                — Apache-2.0
+  * FastAPI / Starlette          — MIT
+  * uvicorn                      — BSD-3-Clause
+  * Pydantic                     — MIT
+  * PyTorch (CPU build)          — BSD-3-Clause
+
+Model weights downloaded on first use:
+
+  * Helsinki-NLP/opus-mt-*       — CC-BY 4.0
+    https://github.com/Helsinki-NLP/Opus-MT
+
+When you publish a website or application backed by these models,
+please carry the attribution forward.

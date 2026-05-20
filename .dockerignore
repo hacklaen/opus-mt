@@ -1,0 +1,22 @@
+# Build context hygiene for `docker build` / `docker buildx build`.
+# Anything matching the patterns below is NOT shipped into the image.
+
+# Local model conversions (downloaded by ct2-transformers-converter at runtime)
+_models/
+models/
+
+# Python cache and IDE noise
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.idea/
+.vscode/
+*.swp
+
+# Docs / scripts that belong on Docker Hub but not in the image
+README.md
+LICENSE
+docker-compose.example.yml
+publish.sh
+.dockerignore

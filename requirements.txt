@@ -1,0 +1,21 @@
+# Runtime dependencies for the OPUS-MT inference container.
+# Versions pinned at the time of writing (2026-05). Bump deliberately.
+# 4.5.0 shipped a wheel with GNU_STACK=X that fails to load on
+# recent Linux kernels ("cannot enable executable stack as shared
+# object requires"). 4.6.0+ rebuilt the wheel with -z noexecstack.
+ctranslate2==4.6.3
+# 4.46.x rejects the `dtype=` kwarg that ctranslate2 4.6 passes to
+# `MarianMTModel.from_pretrained`. 4.56+ accepts it (older versions
+# forward it to `__init__` which still rejects it). 4.56+ in turn
+# requires torch >= 2.6 to load .bin checkpoints (CVE-2025-32434).
+transformers==4.56.2
+sentencepiece==0.2.0
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.9.2
+# `ct2-transformers-converter` (used on first request per pair to
+# convert Helsinki-NLP/opus-mt-* to CTranslate2 INT8) imports torch
+# at runtime. We only need CPU inference, so pull the CPU-only wheel
+# from the dedicated PyTorch index to avoid the ~2 GB CUDA payload.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu

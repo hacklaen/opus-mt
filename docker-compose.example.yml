@@ -1,0 +1,44 @@
+# Example docker-compose for hacklaen/opus-mt
+#
+# Copy to docker-compose.yml in your project, adjust as needed, then:
+#   docker compose up -d
+#
+# The first request for a given language pair triggers an on-demand
+# download + INT8 conversion (~150-300 MB per pair). Persist /models
+# to a named volume or bind-mount so the conversion survives restarts.
+
+services:
+  opus-mt:
+    image: hacklaen/opus-mt:latest
+    container_name: opus-mt
+    restart: unless-stopped
+    # NO published port in production — keep the service on an internal
+    # Docker network and reach it from sibling containers via the
+    # service DNS name (http://opus-mt:8000). Auth is optional and can
+    # be enabled with OPUS_MT_API_KEYS=true.
+    # For local experiments only, you can expose it:
+    # ports:
+    #   - "127.0.0.1:8000:8000"
+    environment:
+      # Comma-separated list of pairs to eager-load at startup.
+      # Any Helsinki-NLP/opus-mt-{src}-{tgt} pair works on demand;
+      # pre-loading just avoids the cold-start cost on first request.
+      DEFAULT_PAIRS: "de-en,en-de"
+      # Keep FALSE for a trusted internal network, or switch to true and
+      # provide one or more comma-separated keys in OPUS_MT_API_KEYS_LIST.
+      OPUS_MT_API_KEYS: "false"
+      # OPUS_MT_API_KEYS_LIST: "change-me"
+      # How many converted models to keep hot in RAM (LRU).
+      # Each loaded pair occupies ~150-300 MB.
+      MAX_LOADED_PAIRS: "6"
+    volumes:
+      - opus_mt_models:/models
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  opus_mt_models:
